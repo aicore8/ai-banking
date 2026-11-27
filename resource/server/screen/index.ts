@@ -21,7 +21,7 @@ import {
 } from "common/bank";
 import { core } from "../core";
 import { reportSighting } from "../sightings";
-import { accounts, bossJobs } from "./accounts";
+import { accounts, runs, societyOf } from "./accounts";
 import { runAction } from "./action";
 import { loadHistory } from "./history";
 import { ATM_REACH, atBank, sessions } from "./sessions";
@@ -46,9 +46,7 @@ onClientCallback(
     sessions.set(source, {
       where,
       atm,
-      jobs: list.flatMap((a) =>
-        a.key.startsWith("job:") ? [a.key.slice(4)] : [],
-      ),
+      societies: list.flatMap((a) => (societyOf(a.key) ? [a.key] : [])),
     });
     reportSighting(source, where);
     return {
@@ -75,10 +73,10 @@ onClientCallback(
   async (source, account, before): Promise<HistoryPage | ActionResult> => {
     const character = online.character(source);
     if (!character || !sessions.has(source)) return fail("BANK_ERR_FAR");
-    const job = account.startsWith("job:") ? account.slice(4) : null;
-    if (job && !bossJobs(source).includes(job)) return fail("BANK_ERR_DENIED");
-    const page = job
-      ? await loadHistory("job", job, "bank", before)
+    const society = societyOf(account);
+    if (society && !runs(source, society)) return fail("BANK_ERR_DENIED");
+    const page = society
+      ? await loadHistory(society.type, society.id, "bank", before)
       : await loadHistory("character", String(character.id), "bank", before);
     return { ok: true, account, ...page };
   },

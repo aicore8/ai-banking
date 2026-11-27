@@ -10,7 +10,7 @@ import { Locale } from "common";
 import type { ActionKind } from "common/bank";
 import { core } from "../core";
 import { settings } from "../panel";
-import { bossJobs } from "./accounts";
+import { runs, societyOf } from "./accounts";
 import { AtmAllowance } from "./atmAllowance";
 import { inReach, pushBalance, sessions } from "./sessions";
 
@@ -38,9 +38,9 @@ export function runAction(
 ): ActionResult {
   const session = sessions.get(source);
   if (!session || !inReach(source, session)) return fail("BANK_ERR_FAR");
-  const job = account.startsWith("job:") ? account.slice(4) : null;
-  if (job && !bossJobs(source).includes(job)) return fail("BANK_ERR_DENIED");
-  if (session.where === "atm" && (kind === "deposit" || job))
+  const society = societyOf(account);
+  if (society && !runs(source, society)) return fail("BANK_ERR_DENIED");
+  if (session.where === "atm" && (kind === "deposit" || society))
     return fail("BANK_ERR_ATM");
   // ATM points come from the client: instead of trusting them more, ATM actions have their own panel limits.
   const charId = online.charId(source) ?? null;
@@ -55,8 +55,8 @@ export function runAction(
     return fail("BANK_ERR_ATM_DAILY");
 
   const cash: MoneyRef = { source, account: "cash" };
-  const bank: MoneyRef = job
-    ? { owner: "job", id: job, account: "bank" }
+  const bank: MoneyRef = society
+    ? { owner: society.type, id: society.id, account: "bank" }
     : { source, account: "bank" };
   if (kind === "deposit") {
     if (!money.transfer(cash, bank, amount, "bank:deposit"))
@@ -86,11 +86,11 @@ export function runAction(
     });
   }
   if (atm && charId !== null) atmAllowance.spend(charId, amount);
-  if (job) {
-    pushBalance(job);
-    aiLog("society", `${kind} $${amount} on ${job}`, {
+  if (society) {
+    pushBalance(society.type, society.id);
+    aiLog("society", `${kind} $${amount} on ${account}`, {
       source,
-      metadata: { job, kind, amount },
+      metadata: { [society.type]: society.id, kind, amount },
     });
   }
   return { ok: true };

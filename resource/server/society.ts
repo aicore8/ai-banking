@@ -5,7 +5,7 @@ import { pushBalance } from "./screen/sessions";
 
 /** A script changed a society account: open screens of it follow. */
 function changed(job: string, ok: boolean): boolean {
-  if (ok) pushBalance(job);
+  if (ok) pushBalance("job", job);
   return ok;
 }
 
