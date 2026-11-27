@@ -3,6 +3,7 @@ import type { Vec3 } from "@aicore8/lib/shared";
 import { GTA_ATMS } from "common/atms";
 import { EVENTS, type Where } from "common/bank";
 import { core } from "../core";
+import { runs } from "./accounts";
 import { banks } from "../panel";
 
 /** How far from the ATM point it opened at a player may stand (the server cannot see ATM props, so it keeps that point). */
@@ -45,7 +46,13 @@ export function inReach(source: number, session: Session): boolean {
 export function pushBalance(type: "job" | "gang", id: string): void {
   const key = `${type}:${id}`;
   const balance = core.GetSharedMoney(type, id, "bank") ?? 0;
-  for (const [viewer, session] of sessions)
-    if (session.societies.includes(key))
-      emitNet(EVENTS.balance, viewer, key, balance);
+  for (const [viewer, session] of sessions) {
+    if (!session.societies.includes(key)) continue;
+    // No longer a boss of it (demoted or fired while the screen is open): it stops reaching that screen.
+    if (!runs(viewer, { type, id })) {
+      session.societies = session.societies.filter((k) => k !== key);
+      continue;
+    }
+    emitNet(EVENTS.balance, viewer, key, balance);
+  }
 }
