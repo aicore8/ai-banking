@@ -30,6 +30,10 @@
       "minimum": 0,
       "maximum": 100000000
     },
+    "atmKnownOnly": {
+      "description": "Only GTA's own ATMs: ATMs open only at one of the 121 machines of the GTA map, so a modified client cannot open one anywhere. Turn it off when a map mod or an MLO adds ATMs.",
+      "type": "boolean"
+    },
     "transferFee": {
       "description": "Transfer fee: Percent added to transfers to other players (0 = free).",
       "type": "number",
@@ -45,6 +49,7 @@
     "atmModels",
     "atmLimit",
     "atmDailyLimit",
+    "atmKnownOnly",
     "transferFee",
     "reportSightings"
   ]
