@@ -36,6 +36,7 @@ export const bankingSchema: PanelSchema = {
           max: 100_000_000,
           integer: true,
         },
+        atmKnownOnly: { type: "bool" },
         transferFee: { type: "number", min: 0, max: 50 },
         reportSightings: { type: "bool" },
       },
@@ -90,6 +91,12 @@ export const bankingSchema: PanelSchema = {
               max: 100_000_000,
               step: 1000,
               unit: "$",
+            },
+            {
+              widget: "switch",
+              path: "atmKnownOnly",
+              label: "ADMIN_F_ATM_KNOWN",
+              hint: "ADMIN_H_ATM_KNOWN",
             },
             {
               widget: "number",

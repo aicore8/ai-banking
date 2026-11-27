@@ -53,6 +53,8 @@
   "ADMIN_P_ATM_MODELS": "prop_atm_01",
   "ADMIN_F_ATM_LIMIT": "ATM limit per action",
   "ADMIN_H_ATM_LIMIT": "Most one ATM withdrawal or transfer moves. Bank branches have no limit.",
+  "ADMIN_F_ATM_KNOWN": "Only GTA's own ATMs",
+  "ADMIN_H_ATM_KNOWN": "ATMs open only at one of the 121 machines of the GTA map, so a modified client cannot open one anywhere. Turn it off when a map mod or an MLO adds ATMs.",
   "ADMIN_F_ATM_DAILY": "ATM limit per day",
   "ADMIN_H_ATM_DAILY": "Most one character withdraws and transfers through ATMs in 24 hours. Counted in memory: a restart of ai-banking starts every count again.",
   "ADMIN_F_FEE": "Transfer fee",

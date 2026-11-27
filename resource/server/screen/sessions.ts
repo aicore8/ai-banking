@@ -1,5 +1,6 @@
 import { isNear, PlayerMap } from "@aicore8/lib/server";
 import type { Vec3 } from "@aicore8/lib/shared";
+import { GTA_ATMS } from "common/atms";
 import { EVENTS, type Where } from "common/bank";
 import { core } from "../core";
 import { banks } from "../panel";
@@ -18,6 +19,20 @@ export const sessions = new PlayerMap<Session>();
 export function atBank(source: number): boolean {
   for (const bank of banks.values())
     if (isNear(source, bank, bank.radius + 2)) return true;
+  return false;
+}
+
+/**
+ * Whether a point (an ATM prop's position the client sent) is one of GTA's own machines: within 1.5 m across the
+ * ground and 3 m in height of one in `common/atms.ts` (WHIP's `IsNearAtm` idea, LGPL-3.0). 121 entries: a plain walk.
+ */
+export function knownAtm(point: Vec3): boolean {
+  for (const [x, y, z] of GTA_ATMS)
+    if (
+      Math.abs(z - point.z) <= 3 &&
+      Math.hypot(x - point.x, y - point.y) <= 1.5
+    )
+      return true;
   return false;
 }
 

@@ -8,6 +8,7 @@
   ],
   "atmLimit": 5000,
   "atmDailyLimit": 20000,
+  "atmKnownOnly": false,
   "transferFee": 0,
   "reportSightings": true
 }

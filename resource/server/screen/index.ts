@@ -24,7 +24,8 @@ import { reportSighting } from "../sightings";
 import { accounts, runs, societyOf } from "./accounts";
 import { runAction } from "./action";
 import { loadHistory } from "./history";
-import { ATM_REACH, atBank, sessions } from "./sessions";
+import { settings } from "../panel";
+import { ATM_REACH, atBank, knownAtm, sessions } from "./sessions";
 
 onClientCallback(
   EVENTS.open,
@@ -39,7 +40,9 @@ onClientCallback(
     if (
       where === "bank"
         ? !atBank(source)
-        : !atm || !isNear(source, atm, ATM_REACH)
+        : !atm ||
+          !isNear(source, atm, ATM_REACH) ||
+          (settings.value.atmKnownOnly && !knownAtm(atm))
     )
       return fail("BANK_ERR_FAR");
     const list = accounts(source);

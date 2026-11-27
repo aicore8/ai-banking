@@ -33,6 +33,8 @@ export interface Settings {
   atmLimit: number;
   /** Most one character moves through ATMs in 24 h (memory: a restart of ai-banking clears it). */
   atmDailyLimit: number;
+  /** ATMs open only at one of GTA's own 121 machines (`common/atms.ts`), not at a point a client made up. */
+  atmKnownOnly: boolean;
   /** Percent taken from transfers to other players. */
   transferFee: number;
   /** Bank and ATM visits are reported to ai-police (wanted sightings) while it runs. */
@@ -93,6 +95,7 @@ export function readSettings(raw: unknown): Settings {
     atmModels: models,
     atmLimit: int(s.atmLimit, 5000, 0, 10_000_000),
     atmDailyLimit: int(s.atmDailyLimit, 20_000, 0, 100_000_000),
+    atmKnownOnly: bool(s.atmKnownOnly, false),
     transferFee: num(s.transferFee, 0, 0, 50),
     reportSightings: bool(s.reportSightings, true),
   };
