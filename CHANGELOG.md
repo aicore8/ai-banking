@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.0](https://github.com/aicore8/ai-banking/compare/v0.2.2...v0.3.0) (2026-11-28)
+
+
+### New Features
+
+* gang bank accounts for gang bosses ([ca46d0d](https://github.com/aicore8/ai-banking/commit/ca46d0dcf68a733073dfcb75e3a879742e349f40))
+* optional check that an ATM point is one of GTA's own machines ([979e542](https://github.com/aicore8/ai-banking/commit/979e542aa79dfad467bd15f755867ddc6b5f6a68))
+
+
+### Bug Fixes
+
+* **screen:** a demoted boss's open screen stops getting the society balance ([cc1db04](https://github.com/aicore8/ai-banking/commit/cc1db042d6a74d5e6063d2246876780aa37a221d))
+
+
+### Miscellaneous Chores
+
+* generated settings schema and defaults for the new fields ([57add49](https://github.com/aicore8/ai-banking/commit/57add490ac239683d24cb492747c5f4ab3ec041c))
+
 ## [0.2.2](https://github.com/aicore8/ai-banking/compare/v0.2.1...v0.2.2) (2026-11-18)
 
 
