@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.1](https://github.com/aicore8/ai-banking/compare/v0.3.0...v0.3.1) (2026-12-22)
+
+
+### Performance
+
+* **ui:** ship the variable Inter and Unbounded fonts, 11 font files instead of 64 ([a7ebe24](https://github.com/aicore8/ai-banking/commit/a7ebe249e58643d760c9aad328126d2ccf917e24))
+
+
+### Documentation
+
+* **rules:** match the note to the current code ([e4eb99c](https://github.com/aicore8/ai-banking/commit/e4eb99cae52806f9328038c9c3e5f57f56270b17))
+
 ## [0.3.0](https://github.com/aicore8/ai-banking/compare/v0.2.2...v0.3.0) (2026-11-28)
 
 
